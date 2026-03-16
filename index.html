@@ -18,54 +18,53 @@
   --muted:#475569;
 
   --accent:#ff7a18;
-  --accent2:#7c3aed;
-
-  --good:#22c55e;
-  --bad:#ef4444;
-
   --shadow: 0 18px 40px rgba(15,23,42,.12);
   --shadow2: 0 10px 22px rgba(15,23,42,.10);
-
   --ring: rgba(255,122,24,.28);
 }
 
 *{ box-sizing:border-box; }
+html,body{ height:100%; }
 
 body{
   margin:0;
-  font-family: "Nunito", system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+  font-family:"Nunito", system-ui, -apple-system, Segoe UI, Arial, sans-serif;
   color:var(--ink);
   background:
     radial-gradient(1200px 700px at 15% 5%, rgba(255,255,255,.65), rgba(255,255,255,0) 60%),
     radial-gradient(900px 600px at 80% 20%, rgba(255,255,255,.55), rgba(255,255,255,0) 60%),
     linear-gradient(135deg, var(--bg1), var(--bg2));
-  min-height:100vh;
+  overflow:hidden;
 }
 
 header{
-  padding:18px 14px 6px;
+  padding:14px 14px 4px;
   text-align:center;
   font-weight:900;
-  letter-spacing:.2px;
-  font-size:clamp(22px,3.2vw,34px);
+  font-size:clamp(20px,3vw,30px);
 }
-
 .subheader{
   text-align:center;
   color:var(--muted);
-  font-size:clamp(14px,2.2vw,16px);
-  padding:0 12px 10px;
+  font-size:clamp(12px,2vw,14px);
+  padding:0 12px 8px;
 }
 
-.container{ max-width:1050px; margin:0 auto; padding:14px; }
-.shell{ display:grid; gap:14px; }
+.container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:10px 12px 14px;
+  height:calc(100vh - 64px);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
 
 .menu{
   display:flex;
   justify-content:center;
-  gap:12px;
+  gap:10px;
   flex-wrap:wrap;
-  padding:0 6px;
 }
 
 button{
@@ -73,10 +72,11 @@ button{
   cursor:pointer;
   font-weight:900;
   border-radius:16px;
-  padding:12px 16px;
-  transition: transform .06s ease, filter .12s ease, box-shadow .12s ease;
+  padding:10px 14px;
+  transition: transform .06s ease, filter .12s ease;
   box-shadow: var(--shadow2);
-  font-size:16px;
+  font-size:15px;
+  white-space:nowrap;
 }
 button:active{ transform: translateY(1px) scale(.99); }
 button:hover{ filter: brightness(1.03); }
@@ -98,41 +98,31 @@ button:hover{ filter: brightness(1.03); }
 }
 .icon-urne{ background: linear-gradient(135deg, #ffd166, #ff7a18); }
 .icon-rad{  background: linear-gradient(135deg, #a78bfa, #7c3aed); color:#fff; }
-
 .btn-type.active{
   outline: 4px solid var(--ring);
   border-color: rgba(255,122,24,.25);
 }
 
 .card{
-  background: var(--card);
+  background:var(--card);
   border-radius:22px;
   box-shadow: var(--shadow);
-  padding:18px;
+  padding:12px;
   border:2px solid rgba(15,23,42,.06);
   position:relative;
   overflow:hidden;
-}
-.card::before{
-  content:"";
-  position:absolute;
-  inset:-2px;
-  background:
-    radial-gradient(800px 220px at 10% 0%, rgba(255,122,24,.18), transparent 60%),
-    radial-gradient(900px 260px at 90% 0%, rgba(124,58,237,.16), transparent 60%);
-  pointer-events:none;
+  flex:1;
+  min-height:0;
 }
 
 .toprow{
-  position:relative;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:10px;
+  gap:8px;
   flex-wrap:wrap;
   margin-bottom:10px;
 }
-
 .badge{
   display:inline-flex;
   align-items:center;
@@ -158,12 +148,11 @@ button:hover{ filter: brightness(1.03); }
   box-shadow:none;
 }
 
-/* Schwierigkeit */
 .difficulty{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
 .diff-btn{
-  padding:10px 12px;
+  padding:9px 12px;
   border-radius:999px;
-  font-size:14px;
+  font-size:13px;
   border:2px solid rgba(15,23,42,.10);
   background:rgba(241,245,249,.95);
   color:var(--muted);
@@ -173,15 +162,35 @@ button:hover{ filter: brightness(1.03); }
   background: linear-gradient(135deg, rgba(255,122,24,.18), rgba(124,58,237,.14));
   border-color: rgba(255,122,24,.25);
   color: var(--ink);
-  outline: 4px solid rgba(255,122,24,.18);
+  outline: 4px solid rgba(255,122,24,.16);
 }
 
-/* Aufgabe */
+/* Layout */
+.content-grid{
+  position:relative;
+  display:grid;
+  grid-template-columns: 1.12fr .88fr;
+  gap:12px;
+  height:calc(100% - 56px);
+  min-height:0;
+}
+.left, .right{ min-height:0; }
+.right{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  border-left:2px dashed rgba(15,23,42,.10);
+  padding-left:12px;
+}
+
+/* Task */
 .task-card{
   background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(241,245,249,.92));
   border:2px solid rgba(15,23,42,.06);
   border-radius:20px;
-  padding:14px 14px 12px;
+  padding:12px;
   box-shadow: inset 0 -3px 0 rgba(0,0,0,.04);
 }
 .task-head{
@@ -190,14 +199,14 @@ button:hover{ filter: brightness(1.03); }
   justify-content:space-between;
   gap:10px;
   flex-wrap:wrap;
-  margin-bottom:8px;
+  margin-bottom:6px;
 }
 .task-title{
   display:inline-flex;
   align-items:center;
   gap:10px;
   font-weight:1000;
-  font-size:16px;
+  font-size:14px;
   color:rgba(15,23,42,.86);
 }
 .task-chip{
@@ -207,86 +216,87 @@ button:hover{ filter: brightness(1.03); }
   background: rgba(255,255,255,.85);
   border:2px solid rgba(15,23,42,.06);
   border-radius:999px;
-  padding:8px 12px;
+  padding:7px 10px;
   font-weight:900;
   color:var(--muted);
+  font-size:13px;
 }
 .task-chip .spark{
-  width:12px; height:12px;
+  width:10px; height:10px;
   border-radius:50%;
-  background: linear-gradient(135deg, #ef4444, #22c55e);
+  background: linear-gradient(135deg, #2f7dff, #ff7a18);
 }
-
 #taskText{
-  font-size:clamp(18px,2.7vw,24px);
-  line-height:1.35;
+  font-size:clamp(16px,2.1vw,20px);
+  line-height:1.25;
   font-weight:900;
   margin:0;
 }
 .task-em{ font-weight:1000; }
 .task-sub{
-  margin-top:8px;
+  margin-top:6px;
   color:var(--muted);
   font-weight:800;
-  line-height:1.35;
+  line-height:1.25;
+  font-size:13px;
 }
 
 /* Slider */
 .slider-card{
-  margin-top:14px;
+  margin-top:10px;
   background: rgba(241,245,249,.9);
   border:2px solid rgba(15,23,42,.06);
   border-radius:18px;
-  padding:14px 14px 12px;
+  padding:12px;
   box-shadow: inset 0 -3px 0 rgba(0,0,0,.04);
 }
 .slider-top{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:10px;
+  gap:8px;
   flex-wrap:wrap;
-  margin-bottom:10px;
+  margin-bottom:8px;
 }
 .slider-picked{
   display:inline-flex;
   align-items:center;
   gap:8px;
-  padding:8px 12px;
+  padding:7px 10px;
   border-radius:999px;
   background: rgba(255,255,255,.85);
   border:2px solid rgba(15,23,42,.06);
   font-weight:900;
+  font-size:13px;
 }
 .pill{
-  width:14px; height:14px;
+  width:12px; height:12px;
   border-radius:50%;
-  background: linear-gradient(135deg, #ef4444, #22c55e);
+  background: linear-gradient(135deg, #2f7dff, #ff7a18);
 }
 
-.slider-wrap{ position:relative; padding:10px 0 0; }
+.slider-wrap{ position:relative; padding:8px 0 0; }
 .range-shell{
   position:relative;
-  height:34px;
+  height:30px;
   display:flex;
   align-items:center;
 }
 .range-track{
   position:absolute;
   inset:0;
-  height:16px;
+  height:14px;
   margin:auto 0;
   border-radius:999px;
   overflow:hidden;
   border:2px solid rgba(15,23,42,.08);
   box-shadow: 0 6px 14px rgba(15,23,42,.08);
-  /* Fix gegen Fitzel: sehr harte Enden + Clip */
   background: linear-gradient(90deg,
     #ef4444 0%,
-    #ef4444 8%,
+    #ef4444 10%,
     #f59e0b 45%,
     #84cc16 70%,
-    #22c55e 92%,
+    #22c55e 90%,
     #22c55e 100%
   );
   clip-path: inset(0 round 999px);
@@ -296,33 +306,35 @@ button:hover{ filter: brightness(1.03); }
   width:100%;
   -webkit-appearance:none;
   appearance:none;
-  height:34px;
+  height:30px;
   background:transparent;
   outline:none;
+  touch-action: pan-x;
 }
 .range-input::-webkit-slider-thumb{
   -webkit-appearance:none;
   appearance:none;
-  width:28px;
-  height:28px;
+  width:26px;
+  height:26px;
   border-radius:50%;
-  background: radial-gradient(circle at 30% 30%, #fff, #dcfce7);
+  background: radial-gradient(circle at 30% 30%, #fff, #e9d5ff);
   border:3px solid rgba(15,23,42,.22);
   box-shadow: 0 8px 16px rgba(15,23,42,.18);
   cursor:pointer;
 }
 .range-input::-moz-range-thumb{
-  width:28px;
-  height:28px;
+  width:26px;
+  height:26px;
   border-radius:50%;
-  background: radial-gradient(circle at 30% 30%, #fff, #dcfce7);
+  background: radial-gradient(circle at 30% 30%, #fff, #e9d5ff);
   border:3px solid rgba(15,23,42,.22);
   box-shadow: 0 8px 16px rgba(15,23,42,.18);
   cursor:pointer;
 }
+
 .labelmarks{
   position:relative;
-  height:38px;
+  height:34px;
   margin-top:8px;
 }
 .labelmarks span{
@@ -330,7 +342,7 @@ button:hover{ filter: brightness(1.03); }
   top:0;
   transform:translateX(-50%);
   font-weight:1000;
-  font-size:13px;
+  font-size:12px;
   color:rgba(15,23,42,.78);
   white-space:nowrap;
   text-align:center;
@@ -341,13 +353,11 @@ button:hover{ filter: brightness(1.03); }
 .labelmarks .l3{ left:75%; }
 .labelmarks .l4{ left:100%; transform:translateX(-100%); }
 
-/* Aktionen / Feedback / Visual */
 .actions{
-  position:relative;
   display:flex;
-  gap:12px;
+  gap:10px;
   flex-wrap:wrap;
-  margin-top:12px;
+  margin-top:10px;
 }
 .check{
   background: linear-gradient(135deg, #22c55e, #86efac);
@@ -357,40 +367,43 @@ button:hover{ filter: brightness(1.03); }
   background: linear-gradient(135deg, #60a5fa, #a5b4fc);
   color:#0b1224;
 }
-.feedback{
-  position:relative;
-  margin-top:14px;
-  padding:12px 14px;
-  border-radius:18px;
-  border:2px solid rgba(15,23,42,.06);
-  font-weight:900;
+
+/* Visuals */
+.visual-title{
+  font-weight:1000;
+  color:rgba(15,23,42,.78);
+  font-size:13px;
+  text-align:center;
 }
-.good{ background: rgba(34,197,94,.14); border-color: rgba(34,197,94,.28); }
-.bad{  background: rgba(239,68,68,.12); border-color: rgba(239,68,68,.26); }
-#explain{ margin-top:10px; color:var(--muted); font-weight:900; }
-#visual{
-  position:relative;
-  margin-top:14px;
-  padding-top:14px;
-  border-top:2px dashed rgba(15,23,42,.10);
+#visualArea{
+  width:100%;
+  display:grid;
+  justify-items:center;
+  gap:8px;
 }
 
 /* Urne */
-.urn-wrapper{ display:flex; justify-content:center; margin-top:6px; }
+.urn-stage{
+  width:100%;
+  display:grid;
+  grid-template-columns: 1fr 90px;
+  gap:10px;
+  align-items:end;
+  justify-items:center;
+}
 .urn{
-  width:250px;
-  height:290px;
+  width:clamp(170px, 26vw, 210px);
+  height:clamp(205px, 28vh, 240px);
   border:8px solid rgba(15,23,42,.25);
   border-top:none;
-  border-radius:0 0 140px 140px;
+  border-radius:0 0 130px 130px;
   background: linear-gradient(180deg, #17304f, #0b1f38);
   position:relative;
   overflow:hidden;
-
-  --safe-bottom: 62px;
-  --inner-pad-x: 14px;
-  --inner-pad-top: 12px;
-  --inner-pad-bottom: 14px;
+  --safe-bottom: 54px;
+  --inner-pad-x: 12px;
+  --inner-pad-top: 10px;
+  --inner-pad-bottom: 12px;
 }
 .urn::before{
   content:"";
@@ -408,7 +421,6 @@ button:hover{ filter: brightness(1.03); }
   top:var(--inner-pad-top);
   bottom:calc(var(--inner-pad-bottom) + var(--safe-bottom));
   display:flex;
-  flex-direction:column;
   justify-content:flex-end;
 }
 .urn-floor{
@@ -419,41 +431,99 @@ button:hover{ filter: brightness(1.03); }
   background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.25));
   pointer-events:none;
 }
-.balls-grid{
+.items-grid{
   display:grid;
-  gap:7px;
+  gap:6px;
   justify-items:center;
   align-content:end;
   width:100%;
 }
-.ball{
-  width:26px;
-  height:26px;
-  border-radius:50%;
+
+/* ITEM BASE */
+.item{
+  width:22px;
+  height:22px;
   box-shadow:
     inset -3px -4px 0 rgba(0,0,0,.20),
     0 6px 10px rgba(0,0,0,.22);
   border:2px solid rgba(255,255,255,.18);
+  transition: transform .25s ease, opacity .25s ease;
+  position:relative;
+}
+.item.pop-out{
+  transform: translateX(140px) translateY(-30px) scale(1.03);
+  opacity:0;
+}
+
+/* Shapes */
+.shape-marble{ border-radius:50%; }
+.shape-block{ border-radius:6px; }
+.shape-candy{ border-radius:10px; }
+.shape-candy::before,
+.shape-candy::after{
+  content:"";
+  position:absolute;
+  top:6px;
+  width:0; height:0;
+  border-top:5px solid transparent;
+  border-bottom:5px solid transparent;
+  opacity:.55;
+}
+.shape-candy::before{
+  left:-6px;
+  border-right:6px solid rgba(255,255,255,.65);
+}
+.shape-candy::after{
+  right:-6px;
+  border-left:6px solid rgba(255,255,255,.65);
+}
+
+/* Drawn item (right side) */
+.draw-slot{
+  width:90px;
+  height:220px;
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  overflow:visible;
+}
+.drawn-item{
+  width:26px;
+  height:26px;
+  border:2px solid rgba(255,255,255,.22);
+  box-shadow:
+    inset -3px -4px 0 rgba(0,0,0,.20),
+    0 10px 16px rgba(0,0,0,.20);
+  transform: translateX(-70px);
+  opacity:0;
+  position:relative;
+}
+.drawn-item.fly{
+  animation: flyOut .55s cubic-bezier(.2,.9,.1,1) forwards;
+}
+@keyframes flyOut{
+  from{ transform: translateX(-70px) translateY(-20px); opacity:0; }
+  to{ transform: translateX(0px) translateY(0px); opacity:1; }
+}
+.drawn-item.shape-candy::before,
+.drawn-item.shape-candy::after{
+  top:8px;
 }
 
 /* Glücksrad */
-.wheel-container{ display:flex; justify-content:center; margin-top:6px; }
-.wheel-wrap{ display:grid; justify-items:center; gap:10px; }
-
+.wheel-wrap{ display:grid; justify-items:center; gap:8px; }
 .pointer{
   width:0;
   height:0;
-  /* Spitze soll auf das Rad zeigen -> Dreieck nach unten */
   border-left:16px solid transparent;
   border-right:16px solid transparent;
-  border-top:24px solid #0b1224;  /* statt border-bottom */
-  border-bottom:0;
+  border-top:24px solid #0b1224;
   filter:drop-shadow(0 3px 1px rgba(0,0,0,.25));
 }
-
 .wheel{
-  width:280px;
-  height:280px;
+  width:clamp(180px, 26vw, 230px);
+  height:clamp(180px, 26vw, 230px);
   border-radius:50%;
   border:10px solid rgba(15,23,42,.22);
   background: rgba(255,255,255,.9);
@@ -486,35 +556,119 @@ button:hover{ filter: brightness(1.03); }
   inset:12px;
   border-radius:50%;
   pointer-events:none;
-  background: radial-gradient(120px 120px at 30% 25%, rgba(255,255,255,.25), transparent 60%);
+  background: radial-gradient(120px 120px at 30% 25%, rgba(255,255,255,.22), transparent 60%);
 }
-
 .spinrow{
   display:flex;
-  gap:10px;
+  gap:8px;
   flex-wrap:wrap;
   justify-content:center;
-  margin-top:2px;
-  width:100%;
 }
 .result-chip{
   background: rgba(241,245,249,.95);
   border:2px solid rgba(15,23,42,.06);
-  padding:10px 12px;
+  padding:9px 10px;
   border-radius:16px;
   color:var(--muted);
-  min-width:230px;
+  min-width:200px;
   text-align:center;
   font-weight:900;
   box-shadow: inset 0 -2px 0 rgba(0,0,0,.04);
+  font-size:13px;
 }
 
-@media(max-width:650px){
-  .urn{ width:205px; height:240px; --safe-bottom: 54px; }
-  .wheel{ width:230px; height:230px; }
-  .ball{ width:24px; height:24px; }
-  button{ font-size:15px; }
-  .labelmarks span{ font-size:12px; }
+/* Tipp Overlay */
+.tip-overlay{
+  position:absolute;
+  left:12px;
+  right:12px;
+  top:54px;
+  z-index:20;
+  display:none;
+}
+.tip-overlay.show{ display:block; }
+.tip-box{
+  background: rgba(255,255,255,.96);
+  border:2px solid rgba(15,23,42,.08);
+  border-radius:18px;
+  box-shadow: var(--shadow);
+  padding:10px 12px;
+  font-weight:900;
+  color:var(--muted);
+  font-size:13px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+}
+.tip-close{
+  border:none;
+  background: rgba(15,23,42,.06);
+  color:var(--ink);
+  padding:8px 10px;
+  border-radius:12px;
+  font-weight:1000;
+  box-shadow:none;
+}
+
+/* Feedback Overlay */
+.feedback-overlay{
+  position:absolute;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:30;
+  padding:14px;
+  background: rgba(15,23,42,.12);
+}
+.feedback-overlay.show{ display:flex; }
+.fb-box{
+  width:min(460px, 94%);
+  background: rgba(255,255,255,.98);
+  border:2px solid rgba(15,23,42,.10);
+  border-radius:22px;
+  box-shadow: var(--shadow);
+  padding:14px;
+  text-align:center;
+}
+.fb-title{
+  font-size:18px;
+  font-weight:1000;
+  margin-bottom:6px;
+}
+.fb-msg{
+  font-size:14px;
+  font-weight:900;
+  color:var(--muted);
+  margin-bottom:10px;
+  line-height:1.25;
+}
+.fb-actions{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.fb-ok{
+  background: linear-gradient(135deg, #60a5fa, #a5b4fc);
+  color:#0b1224;
+}
+.fb-next{
+  background: linear-gradient(135deg, #22c55e, #86efac);
+  color:#06331b;
+}
+
+@media(max-width:860px){
+  .content-grid{ grid-template-columns: 1fr; }
+  .right{
+    border-left:none;
+    border-top:2px dashed rgba(15,23,42,.10);
+    padding-left:0;
+    padding-top:10px;
+  }
+  .urn-stage{ grid-template-columns: 1fr 80px; }
+  .draw-slot{ height:200px; }
 }
 </style>
 </head>
@@ -524,122 +678,194 @@ button:hover{ filter: brightness(1.03); }
 <div class="subheader">Wähle den Aufgabentyp, die Schwierigkeit, schiebe den Regler und drücke <b>Überprüfen</b>.</div>
 
 <div class="container">
-  <div class="shell">
 
-    <div class="menu">
-      <button class="btn-type active" id="btnUrne" onclick="setType('urne')" type="button">
-        <span class="icon icon-urne">🫙</span>
-        <span>Urnenziehung</span>
-      </button>
-      <button class="btn-type" id="btnRad" onclick="setType('rad')" type="button">
-        <span class="icon icon-rad">🎡</span>
-        <span>Glücksrad</span>
-      </button>
-    </div>
-
-    <div class="card">
-      <div class="toprow">
-        <div class="badge" id="typeBadge"><span class="dot"></span>Aufgabentyp: Urnenziehung</div>
-
-        <div class="difficulty" aria-label="Schwierigkeitsgrad">
-          <button class="diff-btn active" id="diffEasy" type="button" onclick="setDifficulty('easy')">😊 Einfach</button>
-          <button class="diff-btn" id="diffMed" type="button" onclick="setDifficulty('medium')">😃 Mittel</button>
-          <button class="diff-btn" id="diffHard" type="button" onclick="setDifficulty('hard')">🤓 Schwer</button>
-        </div>
-
-        <button class="ghost" type="button" onclick="showHint()">💡 Tipp</button>
-      </div>
-
-      <div class="task-card" aria-label="Aufgabe">
-        <div class="task-head">
-          <div class="task-title">🧠 Deine Aufgabe</div>
-          <div class="task-chip"><span class="spark"></span><span id="taskTag">–</span></div>
-        </div>
-        <p id="taskText"></p>
-        <div class="task-sub" id="taskSub"></div>
-        <div id="explain"></div>
-      </div>
-
-      <div class="slider-card" aria-label="Wahrscheinlichkeits-Schieberegler">
-        <div class="slider-top">
-          <div class="slider-picked">
-            <span class="pill"></span>
-            <span>Deine Antwort: <b id="pickedLabel">–</b></span>
-          </div>
-          <div style="color:var(--muted); font-weight:900;">⬅️ weniger wahrscheinlich · mehr wahrscheinlich ➡️</div>
-        </div>
-
-        <div class="slider-wrap">
-          <div class="range-shell">
-            <div class="range-track" aria-hidden="true"></div>
-            <input id="slider" class="range-input" type="range" min="0" max="4" step="1" value="2" aria-label="Antwort auswählen">
-          </div>
-
-          <div class="labelmarks" aria-hidden="true">
-            <span class="l0">unmöglich</span>
-            <span class="l1">unwahrscheinlich</span>
-            <span class="l2">gleich wahrscheinlich</span>
-            <span class="l3">wahrscheinlich</span>
-            <span class="l4">sicher</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="actions">
-        <button class="check" type="button" onclick="checkAnswer()">✅ Überprüfen</button>
-        <button class="next" type="button" onclick="newTask()">🔄 Neue Aufgabe</button>
-      </div>
-
-      <div id="feedback"></div>
-      <div id="visual"></div>
-    </div>
-
+  <div class="menu">
+    <button class="btn-type active" id="btnUrne" onclick="setType('urne')" type="button">
+      <span class="icon icon-urne">🫙</span>
+      <span>Urnenziehung</span>
+    </button>
+    <button class="btn-type" id="btnRad" onclick="setType('rad')" type="button">
+      <span class="icon icon-rad">🎡</span>
+      <span>Glücksrad</span>
+    </button>
   </div>
+
+  <div class="card" id="cardRoot">
+
+    <!-- Tipp Overlay -->
+    <div class="tip-overlay" id="tipOverlay">
+      <div class="tip-box">
+        <div id="tipText">Tipp…</div>
+        <button class="tip-close" type="button" onclick="hideTip()">OK</button>
+      </div>
+    </div>
+
+    <!-- Feedback Overlay -->
+    <div class="feedback-overlay" id="fbOverlay" aria-live="polite">
+      <div class="fb-box">
+        <div class="fb-title" id="fbTitle">🙂</div>
+        <div class="fb-msg" id="fbMsg">…</div>
+        <div class="fb-actions" id="fbActions"></div>
+      </div>
+    </div>
+
+    <div class="toprow">
+      <div class="badge" id="typeBadge"><span class="dot"></span>Aufgabentyp: Urnenziehung</div>
+
+      <div class="difficulty" aria-label="Schwierigkeitsgrad">
+        <button class="diff-btn active" id="diffEasy" type="button" onclick="setDifficulty('easy')">😊 Einfach</button>
+        <button class="diff-btn" id="diffMed" type="button" onclick="setDifficulty('medium')">😃 Mittel</button>
+        <button class="diff-btn" id="diffHard" type="button" onclick="setDifficulty('hard')">🤓 Schwer</button>
+      </div>
+
+      <button class="ghost" type="button" onclick="showTip()">💡 Tipp</button>
+    </div>
+
+    <div class="content-grid">
+      <!-- LINKS -->
+      <div class="left">
+        <div class="task-card" aria-label="Aufgabe">
+          <div class="task-head">
+            <div class="task-title">🧠 Deine Aufgabe</div>
+            <div class="task-chip"><span class="spark"></span><span id="taskTag">–</span></div>
+          </div>
+          <p id="taskText"></p>
+          <div class="task-sub" id="taskSub"></div>
+        </div>
+
+        <div class="slider-card" aria-label="Häufigkeits-Schieberegler">
+          <div class="slider-top">
+            <div class="slider-picked">
+              <span class="pill"></span>
+              <span>Deine Antwort: <b id="pickedLabel">–</b></span>
+            </div>
+            <div style="color:var(--muted); font-weight:900; font-size:13px;">⬅️ seltener · häufiger ➡️</div>
+          </div>
+
+          <div class="slider-wrap">
+            <div class="range-shell">
+              <div class="range-track" aria-hidden="true"></div>
+              <input id="slider" class="range-input" type="range" min="0" max="4" step="1" value="2" aria-label="Antwort auswählen">
+            </div>
+
+            <div class="labelmarks" aria-hidden="true">
+              <span class="l0">nie</span>
+              <span class="l1">selten</span>
+              <span class="l2">gleichhäufig</span>
+              <span class="l3">häufig</span>
+              <span class="l4">immer</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="check" type="button" onclick="checkAnswer()">✅ Überprüfen</button>
+          <button class="next" type="button" onclick="newTask()">🔄 Neue Aufgabe</button>
+        </div>
+      </div>
+
+      <!-- RECHTS -->
+      <div class="right">
+        <div class="visual-title" id="visualTitle">Bild</div>
+        <div id="visualArea"></div>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <script>
-const SCALE = ["unmöglich","unwahrscheinlich","gleich wahrscheinlich","wahrscheinlich","sicher"];
+/* ===== Skala ===== */
+const SCALE = ["nie","selten","gleichhäufig","häufig","immer"];
 
-let currentType="urne";
-let difficulty="easy";
-let solution="";
-let explanation="";
-let hintText="";
-let taskTag="";
+/* ===== Farben ===== */
+const COLORS = [
+  {key:"blau",  css:"#2f7dff"},
+  {key:"lila",  css:"#7c3aed"},
+  {key:"braun", css:"#8b5a2b"},
+  {key:"orange",css:"#ff7a18"}
+];
 
-function esc(s){ return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+let currentType = "urne";
+let difficulty = "easy";
+let solution = "";
+let explanation = "";
+let hintText = "";
+let taskTag = "";
 
-function category(p){
-  if(p===0) return "unmöglich";
-  if(p<0.5) return "unwahrscheinlich";
-  if(p===0.5) return "gleich wahrscheinlich";
-  if(p<1) return "wahrscheinlich";
-  return "sicher";
+/* ===== Urne (max. 1 fehlt) + Ergebnis bleibt stehen ===== */
+let urnBag = [];
+let urnVisual = [];
+let drawnColorOutside = null;
+let missingColor = null;
+let isDrawing = false;
+let urnLastResultHtml = "Ergebnis: –";
+
+/* ===== Glücksrad ===== */
+let wheelNames = [];
+
+/* ===== Aktuelle Aufgaben-Daten ===== */
+let currentUrn = null;
+let currentWheel = null;
+
+/* ===== Sprache ===== */
+function colorAdj(colorKey, gender, number){
+  if(colorKey === "lila") return "lila";
+  if(colorKey === "orange"){
+    if(number === "pl") return "orangene";
+    if(gender === "f") return "orangene";
+    if(gender === "m") return "orangener";
+    return "orangenes";
+  }
+  if(number === "pl"){
+    if(colorKey === "blau") return "blaue";
+    if(colorKey === "braun") return "braune";
+    return colorKey;
+  }
+  if(gender === "f"){
+    if(colorKey === "blau") return "blaue";
+    if(colorKey === "braun") return "braune";
+    return colorKey;
+  }
+  if(gender === "m"){
+    if(colorKey === "blau") return "blauer";
+    if(colorKey === "braun") return "brauner";
+    return colorKey;
+  }
+  if(colorKey === "blau") return "blaues";
+  if(colorKey === "braun") return "braunes";
+  return colorKey;
+}
+function coloredPhrase(colorKey, noun, gender, number){
+  const adj = colorAdj(colorKey, gender, number);
+  const css = colorCss(colorKey);
+  const text = `${adj} ${noun}`;
+  return `<span class="task-em" style="color:${css}">${escapeHtml(text)}</span>`;
+}
+function coloredColorWord(colorKey){
+  return `<span class="task-em" style="color:${colorCss(colorKey)}">${escapeHtml(colorKey)}</span>`;
+}
+function plainPhrase(colorKey, noun, gender, number){
+  const adj = colorAdj(colorKey, gender, number);
+  return `${adj} ${noun}`;
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 }
 
-function colorSpan(name){
-  const map={ rot:"red", blau:"dodgerblue", grün:"limegreen", gelb:"gold" };
-  const css=map[name]||"black";
-  return `<span class="task-em" style="color:${css}">${esc(name)}</span>`;
+/* ===== Kategorien (Relation) ===== */
+function categoryRelative(pA, pB){
+  if(pA === 0) return "nie";
+  if(pA === 1) return "immer";
+  if(pA < pB) return "selten";
+  if(pA === pB) return "gleichhäufig";
+  return "häufig";
 }
 
-function difficultyLabel(){
-  if(difficulty==="easy") return "😊 Einfach";
-  if(difficulty==="medium") return "😃 Mittel";
-  return "🤓 Schwer";
-}
-
-function setDifficulty(d){
-  difficulty=d;
-  document.getElementById("diffEasy").classList.toggle("active", d==="easy");
-  document.getElementById("diffMed").classList.toggle("active", d==="medium");
-  document.getElementById("diffHard").classList.toggle("active", d==="hard");
-  newTask();
-}
-
+/* ===== UI ===== */
 function sliderValue(){
-  const v=Number(document.getElementById("slider").value);
-  return {idx:v, label:SCALE[v]};
+  const v = Number(document.getElementById("slider").value);
+  return { idx:v, label:SCALE[v] };
 }
 function updatePicked(){
   document.getElementById("pickedLabel").textContent = sliderValue().label;
@@ -648,362 +874,498 @@ document.addEventListener("input",(e)=>{
   if(e.target && e.target.id==="slider") updatePicked();
 });
 
-function resetFeedback(){
-  const fb=document.getElementById("feedback");
-  fb.className="";
-  fb.innerHTML="";
-}
-function showHint(){
-  if(!hintText) return;
-  const fb=document.getElementById("feedback");
-  fb.className="feedback";
-  fb.innerHTML=`💡 <b>Tipp:</b> ${hintText}`;
-}
-
 function setType(t){
-  currentType=t;
+  currentType = t;
   setBadge();
   newTask();
 }
+function setDifficulty(d){
+  difficulty = d;
+  document.getElementById("diffEasy").classList.toggle("active", d==="easy");
+  document.getElementById("diffMed").classList.toggle("active", d==="medium");
+  document.getElementById("diffHard").classList.toggle("active", d==="hard");
+  newTask();
+}
 function setBadge(){
-  const map={urne:"Urnenziehung", rad:"Glücksrad"};
+  const map = { urne:"Urnenziehung", rad:"Glücksrad" };
+  const diff = (difficulty==="easy")?"😊 Einfach":(difficulty==="medium"?"😃 Mittel":"🤓 Schwer");
   document.getElementById("typeBadge").innerHTML =
-    `<span class="dot"></span>Aufgabentyp: ${map[currentType]} · ${difficultyLabel()}`;
+    `<span class="dot"></span>Aufgabentyp: ${map[currentType]} · ${diff}`;
   document.getElementById("btnUrne").classList.toggle("active", currentType==="urne");
   document.getElementById("btnRad").classList.toggle("active", currentType==="rad");
 }
 
-function newTask(){
-  resetFeedback();
-  hintText="";
-  explanation="";
-  taskTag="";
-  document.getElementById("visual").innerHTML="";
-  document.getElementById("explain").innerHTML="";
+/* Tipp Overlay */
+function showTip(){
+  if(!hintText) return;
+  document.getElementById("tipText").innerHTML = `💡 <b>Tipp:</b> ${hintText}`;
+  document.getElementById("tipOverlay").classList.add("show");
+}
+function hideTip(){
+  document.getElementById("tipOverlay").classList.remove("show");
+}
 
-  document.getElementById("slider").value=2;
+/* Feedback Overlay */
+function showFeedback(titleText, msgHtml, actions){
+  const overlay = document.getElementById("fbOverlay");
+  document.getElementById("fbTitle").textContent = titleText;
+  document.getElementById("fbMsg").innerHTML = msgHtml;
+  const act = document.getElementById("fbActions");
+  act.innerHTML = "";
+  actions.forEach(btn => act.appendChild(btn));
+  overlay.classList.add("show");
+}
+function hideFeedback(){
+  document.getElementById("fbOverlay").classList.remove("show");
+}
+
+/* Neue Aufgabe */
+function newTask(){
+  hideTip();
+  hideFeedback();
+
+  hintText = "";
+  explanation = "";
+  taskTag = "";
+  isDrawing = false;
+
+  // Urne reset
+  urnLastResultHtml = "Ergebnis: –";
+  drawnColorOutside = null;
+  missingColor = null;
+
+  document.getElementById("visualArea").innerHTML = "";
+
+  document.getElementById("slider").value = 2;
   updatePicked();
 
   setBadge();
-  if(currentType==="urne") makeUrn();
-  if(currentType==="rad") makeWheel();
+
+  if(currentType === "urne") makeUrnTask();
+  if(currentType === "rad") makeWheelTask();
 
   document.getElementById("taskTag").textContent = taskTag || "Aufgabe";
 }
 
-function contextsUrn(){
-  return shuffle([
-    "In einer Tüte mit Murmeln",
-    "In einer Überraschungsbox",
-    "In einer Kiste mit Bausteinen",
-    "In einem Beutel mit Bonbons (nur schauen 😉)"
-  ]);
-}
-function contextsWheel(){
-  return shuffle([
-    "Auf dem Schulfest gibt es ein Glücksrad",
-    "Beim Spieleabend wird ein Glücksrad gedreht",
-    "In der Klasse wird ein Spiel gespielt",
-    "Beim Geburtstagsspiel wird das Rad gedreht"
-  ]);
-}
+/* Objekte (Text + Form) */
+const OBJECTS = [
+  {key:"murmeln",  labelPl:"Murmeln",  gender:"f", shape:"marble"},
+  {key:"bonbons",  labelPl:"Bonbons",  gender:"n", shape:"candy"},
+  {key:"bausteine",labelPl:"Bausteine",gender:"m", shape:"block"}
+];
 
-/* URNE */
-function makeUrn(){
-  const palette=[
-    {name:"rot", css:"red"},
-    {name:"blau", css:"dodgerblue"},
-    {name:"grün", css:"limegreen"},
-    {name:"gelb", css:"gold"}
-  ];
+/* ===== URNE ===== */
+function makeUrnTask(){
+  document.getElementById("visualTitle").textContent = "Urne + Ziehen";
 
-  const useCount = (difficulty==="easy")?2:(difficulty==="medium"?3:4);
-  const colors=shuffle(palette).slice(0,useCount);
+  const obj = pick(OBJECTS);
+  const nounPl = obj.labelPl;
+  const gender = obj.gender;
 
-  const range=(difficulty==="easy")?[2,5]:(difficulty==="medium"?[2,7]:[2,8]);
-  let counts=colors.map(_=>randInt(range[0],range[1]));
-  const tweak=randInt(0,colors.length-1);
-  counts[tweak]=(difficulty==="easy")?randInt(1,5):randInt(range[0],range[1]+1);
+  const useCount = (difficulty==="easy") ? 2 : (difficulty==="medium" ? 3 : 4);
+  const colors = shuffle(COLORS).slice(0, useCount).map(c=>c.key);
 
-  const visual=document.getElementById("visual");
-  visual.innerHTML=`
-    <div class="urn-wrapper">
-      <div class="urn" id="urnOuter">
-        <div class="urn-inner">
-          <div class="balls-grid" id="urnGrid"></div>
-        </div>
-        <div class="urn-floor"></div>
-      </div>
-    </div>
-  `;
+  const totalMin = (difficulty==="easy") ? 8 : (difficulty==="medium" ? 10 : 12);
+  const totalMax = (difficulty==="easy") ? 12 : (difficulty==="medium" ? 14 : 16);
 
-  const urnOuter=document.getElementById("urnOuter");
-  const grid=document.getElementById("urnGrid");
-
-  const cs=getComputedStyle(urnOuter);
-  const safeBottom=parseFloat(cs.getPropertyValue("--safe-bottom"))||62;
-  const padX=parseFloat(cs.getPropertyValue("--inner-pad-x"))||14;
-  const padTop=parseFloat(cs.getPropertyValue("--inner-pad-top"))||12;
-  const padBottom=parseFloat(cs.getPropertyValue("--inner-pad-bottom"))||14;
-
-  const cell=(26+7);
-  const innerW=urnOuter.clientWidth-2*padX;
-  const innerH=urnOuter.clientHeight-padTop-(padBottom+safeBottom);
-
-  const cols=Math.max(5,Math.min(8,Math.floor(innerW/cell)));
-  const rows=Math.max(2,Math.floor(innerH/cell));
-  const capacity=cols*rows;
-
-  let total=counts.reduce((a,b)=>a+b,0);
-  while(total>capacity){
-    const i=randInt(0,counts.length-1);
-    if(counts[i]>1){ counts[i]--; total--; }
-    else{
-      const j=counts.findIndex(x=>x>1);
-      if(j===-1) break;
-      counts[j]--; total--;
-    }
-  }
-  total=counts.reduce((a,b)=>a+b,0);
-
-  grid.style.gridTemplateColumns=`repeat(${cols}, 1fr)`;
-
-  const eventType=(difficulty==="easy")?0:pickEventType(colors.length);
-  const ctx=contextsUrn()[0];
-
-  let p, main, sub;
-
-  if(eventType===0){
-    const k=randInt(0,colors.length-1);
-    p=counts[k]/total;
-    main=`${ctx} sind ${describeUrn(colors,counts)}<br>Wie wahrscheinlich ist es, eine ${colorSpan(colors[k].name)} Kugel zu ziehen?`;
-    sub=`Du ziehst <b>eine</b> Kugel.`;
-    if(difficulty==="easy"){
-      explanation=`Zähle die ${colorSpan(colors[k].name)} Kugeln und vergleiche sie mit allen Kugeln.`;
-      hintText=`Mehr passende Kugeln = eher wahrscheinlicher.`;
-      taskTag="🫙 Murmeln ziehen";
-    }else{
-      explanation=`Es gibt <b>${counts[k]}</b> passende Kugeln von insgesamt <b>${total}</b>.`;
-      hintText=`Zähle passende Kugeln und alle Kugeln.`;
-      taskTag="🫙 Ziehen aus der Tüte";
-    }
-  }else if(eventType===1){
-    const k=randInt(0,colors.length-1);
-    p=1-(counts[k]/total);
-    main=`${ctx} sind ${describeUrn(colors,counts)}<br>Wie wahrscheinlich ist es, <b>keine ${colorSpan(colors[k].name)}</b> Kugel zu ziehen?`;
-    sub=`Du ziehst <b>eine</b> Kugel.`;
-    explanation=`Alle anderen Kugeln zusammen sind <b>${total-counts[k]}</b> von <b>${total}</b>.`;
-    hintText=`„Keine …“ bedeutet: alle anderen Farben zusammen.`;
-    taskTag="🫙 Nicht diese Farbe";
-  }else{
-    const idx=shuffle([...Array(colors.length).keys()]);
-    const a=idx[0], b=idx[1];
-    p=(counts[a]+counts[b])/total;
-    main=`${ctx} sind ${describeUrn(colors,counts)}<br>Wie wahrscheinlich ist es, ${colorSpan(colors[a].name)} oder ${colorSpan(colors[b].name)} zu ziehen?`;
-    sub=`Du ziehst <b>eine</b> Kugel.`;
-    explanation=`Günstig sind <b>${counts[a]+counts[b]}</b> von <b>${total}</b>.`;
-    hintText=`Addiere die Kugeln der beiden Farben.`;
-    taskTag="🫙 Zwei Farben";
-  }
-
-  solution=category(p);
-  document.getElementById("taskText").innerHTML="🧠 "+main;
-  document.getElementById("taskSub").innerHTML=sub;
-
-  grid.innerHTML="";
-  colors.forEach((c,i)=>{
-    for(let j=0;j<counts[i];j++){
-      const ball=document.createElement("div");
-      ball.className="ball";
-      ball.style.background=c.css;
-      grid.appendChild(ball);
-    }
-  });
-}
-
-/* GLÜCKSRAD */
-function makeWheel(){
-  const segments=8;
-
-  const palette=[
-    {name:"rot", css:"red"},
-    {name:"blau", css:"dodgerblue"},
-    {name:"grün", css:"limegreen"},
-    {name:"gelb", css:"gold"}
-  ];
-
-  const colorCount=(difficulty==="easy")?2:(difficulty==="medium"?3:4);
-  const colors=shuffle(palette).slice(0,colorCount);
-
-  let counts=Array(colorCount).fill(1);
-  let remaining=segments-colorCount;
+  const total = randInt(totalMin, totalMax);
+  let counts = colors.map(_=>1);
+  let remaining = total - useCount;
   while(remaining>0){
-    counts[randInt(0,colorCount-1)]++;
+    counts[randInt(0,useCount-1)]++;
     remaining--;
   }
 
-  const eventType=(difficulty==="easy")?0:pickEventType(colorCount);
-  const ctx=contextsWheel()[0];
+  // A und B: zwei vorkommende Farben
+  const idx = shuffle([...Array(useCount).keys()]);
+  const a = idx[0], b = idx[1];
+  const colorA = colors[a];
+  const colorB = colors[b];
+  let countA = counts[a];
+  let countB = counts[b];
 
-  let p, main, sub;
-
-  if(eventType===0){
-    const k=randInt(0,colorCount-1);
-    p=counts[k]/segments;
-    main=`${ctx}. Das Rad hat <b>8</b> gleich große Felder.<br>Wie wahrscheinlich ist ${colorSpan(colors[k].name)}?`;
-    sub=`Du kannst das Rad unten drehen (zum Ausprobieren).`;
-    explanation=(difficulty==="easy")
-      ?`Zähle die passenden Felder und vergleiche sie mit allen <b>8</b> Feldern.`
-      :`Es gibt <b>${counts[k]}</b> passende Felder von insgesamt <b>8</b>.`;
-    hintText=(difficulty==="easy")
-      ?`Zähle die ${colorSpan(colors[k].name)} Felder.`
-      :`Zähle die passenden Felder.`;
-    taskTag="🎡 Eine Farbe";
-  }else if(eventType===1){
-    const k=randInt(0,colorCount-1);
-    p=1-(counts[k]/segments);
-    main=`${ctx}. Das Rad hat <b>8</b> gleich große Felder.<br>Wie wahrscheinlich ist <b>nicht ${colorSpan(colors[k].name)}</b>?`;
-    sub=`Du kannst das Rad unten drehen (zum Ausprobieren).`;
-    explanation=`Alle anderen Felder sind <b>${8-counts[k]}</b> von <b>8</b>.`;
-    hintText=`„Nicht …“ = alle anderen Farben zusammen.`;
-    taskTag="🎡 Nicht diese Farbe";
-  }else{
-    const idx=shuffle([...Array(colorCount).keys()]);
-    const a=idx[0], b=idx[1];
-    p=(counts[a]+counts[b])/segments;
-    main=`${ctx}. Das Rad hat <b>8</b> gleich große Felder.<br>Wie wahrscheinlich ist ${colorSpan(colors[a].name)} oder ${colorSpan(colors[b].name)}?`;
-    sub=`Du kannst das Rad unten drehen (zum Ausprobieren).`;
-    explanation=`Günstig sind <b>${counts[a]+counts[b]}</b> von <b>8</b>.`;
-    hintText=`Addiere die beiden Farben.`;
-    taskTag="🎡 Zwei Farben";
+  // manchmal Gleichheit
+  if(Math.random() < 0.25){
+    const x = randInt(2, Math.floor(total/2));
+    counts[a] = x;
+    counts[b] = x;
+    let rest = total - 2*x;
+    for(let i=0;i<useCount;i++){
+      if(i!==a && i!==b) counts[i]=0;
+    }
+    while(rest>0){
+      const i = randInt(0,useCount-1);
+      if(i!==a && i!==b){ counts[i]++; rest--; }
+    }
+    countA = counts[a]; countB = counts[b];
   }
 
-  solution=category(p);
-  document.getElementById("taskText").innerHTML="🧠 "+main;
-  document.getElementById("taskSub").innerHTML=sub;
+  // Urne als Liste
+  urnBag = [];
+  colors.forEach((ck,i)=>{ for(let j=0;j<counts[i];j++) urnBag.push(ck); });
+  shuffleInPlace(urnBag);
+  urnVisual = urnBag.slice();
 
-  const expanded=[];
+  solution = categoryRelative(countA/total, countB/total);
+
+  currentUrn = { objKey: obj.key, shape: obj.shape, nounPl, gender, colors, counts, total, colorA, colorB, countA, countB };
+
+  const desc = buildUrnDescription(nounPl, gender, colors, counts);
+  const question =
+    `Wie häufig ziehst du ${coloredPhrase(colorA, nounPl, gender, "pl")} <b>im Vergleich zu</b> ${coloredPhrase(colorB, nounPl, gender, "pl")}?`;
+
+  taskTag = (difficulty==="easy") ? "🫙 Einfach" : (difficulty==="medium" ? "🫙 Mittel" : "🫙 Schwer");
+  document.getElementById("taskText").innerHTML = `🧠 ${desc}<br>${question}`;
+  document.getElementById("taskSub").innerHTML = `Ziehe, um auszuprobieren.`;
+
+  explanation = buildKidExplanationUrn(nounPl, gender, colorA, colorB, countA, countB);
+  hintText = `Zähle die ${coloredPhrase(colorA, nounPl, gender, "pl")} und die ${coloredPhrase(colorB, nounPl, gender, "pl")}. Welche gibt es <b>mehr</b>, <b>gleich viele</b> oder <b>weniger</b>?`;
+
+  renderUrn();
+}
+
+function buildUrnDescription(nounPl, gender, colors, counts){
+  const parts = colors.map((c,i)=>`${counts[i]} ${coloredPhrase(c, nounPl, gender, "pl")}`);
+  if(difficulty === "easy"){
+    return `In der Urne sind ${parts[0]} und ${parts[1]}.`;
+  }
+  if(difficulty === "medium"){
+    return `In der Urne sind ${parts[0]}, ${parts[1]} und ${parts[2]}.`;
+  }
+  return `In der Urne sind ${parts[0]}, ${parts[1]}, ${parts[2]} und ${parts[3]}.`;
+}
+
+function buildKidExplanationUrn(nounPl, gender, colorA, colorB, countA, countB){
+  if(countA === countB){
+    return `Es gibt gleich viele: ${countA} ${plainPhrase(colorA, nounPl, gender, "pl")} und ${countB} ${plainPhrase(colorB, nounPl, gender, "pl")}. Darum passiert beides gleich oft.`;
+  }
+  if(countA > countB){
+    return `Es gibt mehr ${plainPhrase(colorA, nounPl, gender, "pl")} (${countA}) als ${plainPhrase(colorB, nounPl, gender, "pl")} (${countB}). Darum kommt ${escapeHtml(colorA)} öfter vor.`;
+  }
+  return `Es gibt weniger ${plainPhrase(colorA, nounPl, gender, "pl")} (${countA}) als ${plainPhrase(colorB, nounPl, gender, "pl")} (${countB}). Darum kommt ${escapeHtml(colorA)} seltener vor.`;
+}
+
+function itemShapeClass(){
+  const shape = currentUrn?.shape || "marble";
+  return `shape-${shape}`;
+}
+
+function renderUrn(){
+  const area = document.getElementById("visualArea");
+  area.innerHTML = `
+    <div class="urn-stage">
+      <div class="urn" id="urnOuter">
+        <div class="urn-inner">
+          <div class="items-grid" id="urnGrid"></div>
+        </div>
+        <div class="urn-floor"></div>
+      </div>
+      <div class="draw-slot">
+        <div id="drawnItem" class="drawn-item ${itemShapeClass()}"></div>
+      </div>
+    </div>
+
+    <div class="spinrow">
+      <button class="ghost" id="drawBtn" type="button" onclick="drawUrn()">🫳 Ziehen (zum Ausprobieren)</button>
+      <div class="result-chip" id="urnResult">${urnLastResultHtml}</div>
+    </div>
+  `;
+
+  const urnOuter = document.getElementById("urnOuter");
+  const grid = document.getElementById("urnGrid");
+
+  const cs = getComputedStyle(urnOuter);
+  const safeBottom = parseFloat(cs.getPropertyValue("--safe-bottom")) || 54;
+  const padX = parseFloat(cs.getPropertyValue("--inner-pad-x")) || 12;
+  const padTop = parseFloat(cs.getPropertyValue("--inner-pad-top")) || 10;
+  const padBottom = parseFloat(cs.getPropertyValue("--inner-pad-bottom")) || 12;
+
+  const cell = (22 + 6);
+  const innerW = urnOuter.clientWidth - 2*padX;
+  const innerH = urnOuter.clientHeight - padTop - (padBottom + safeBottom);
+
+  const cols = Math.max(5, Math.min(8, Math.floor(innerW / cell)));
+  const rows = Math.max(2, Math.floor(innerH / cell));
+  const capacity = cols * rows;
+
+  const shapeCls = itemShapeClass();
+  const items = urnVisual.slice(0, capacity);
+
+  grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+  grid.innerHTML = "";
+  items.forEach((c)=>{
+    const d = document.createElement("div");
+    d.className = `item ${shapeCls}`;
+    d.style.background = colorCss(c);
+    grid.appendChild(d);
+  });
+
+  const drawn = document.getElementById("drawnItem");
+  if(drawnColorOutside){
+    drawn.style.opacity = 1;
+    drawn.style.background = colorCss(drawnColorOutside);
+    drawn.classList.remove("fly");
+    drawn.style.transform = "translateX(0px) translateY(0px)";
+  } else {
+    drawn.classList.remove("fly");
+    drawn.style.opacity = 0;
+    drawn.style.background = "transparent";
+  }
+
+  // Ziehen soll „zu jeder Zeit“ funktionieren:
+  // Wir blockieren nur ganz kurz während der Animation, danach sofort wieder.
+  const btn = document.getElementById("drawBtn");
+  btn.disabled = isDrawing ? true : false;
+  btn.style.opacity = btn.disabled ? 0.75 : 1;
+}
+
+/* Ziehen: Ergebnis bleibt stehen; max. 1 fehlt; vorherige Kugel zurück */
+function drawUrn(){
+  if(isDrawing) return; // nur während der kurzen Animation blockieren
+
+  isDrawing = true;
+
+  // Vorherige gezogene Sache zurück in die Urne
+  if(drawnColorOutside && missingColor){
+    urnBag.push(missingColor);
+    urnVisual.push(missingColor);
+    drawnColorOutside = null;
+    missingColor = null;
+  }
+
+  // Sicherheit (soll praktisch nie passieren, aber „funktioniert immer“)
+  if(!urnBag || urnBag.length === 0){
+    isDrawing = false;
+    renderUrn();
+    return;
+  }
+
+  // Neu ziehen
+  const bagIndex = randInt(0, urnBag.length-1);
+  const color = urnBag.splice(bagIndex, 1)[0];
+
+  // Aus Visual entfernen (damit in der Urne genau 1 fehlt)
+  const visIndex = urnVisual.indexOf(color);
+  if(visIndex !== -1) urnVisual.splice(visIndex, 1);
+
+  missingColor = color;
+  drawnColorOutside = color;
+
+  // Ergebnis speichern + anzeigen
+  urnLastResultHtml = `Ergebnis: ${coloredColorWord(color)}`;
+  const res = document.getElementById("urnResult");
+  if(res) res.innerHTML = urnLastResultHtml;
+
+  // Animation: ein passendes Element verschwindet
+  const grid = document.getElementById("urnGrid");
+  if(grid){
+    const els = Array.from(grid.querySelectorAll(".item"));
+    const want = colorCss(color);
+    const candidate = els.find(el => el.style.background === want) || els[0];
+    if(candidate) candidate.classList.add("pop-out");
+  }
+
+  // Draußen-Item animieren
+  const drawn = document.getElementById("drawnItem");
+  if(drawn){
+    drawn.classList.remove("fly");
+    void drawn.offsetWidth;
+    drawn.style.background = colorCss(color);
+    drawn.style.opacity = 1;
+    drawn.classList.add("fly");
+  }
+
+  setTimeout(()=>{
+    isDrawing = false;
+    renderUrn();
+  }, 560);
+}
+
+/* ===== GLÜCKSRAD ===== */
+function makeWheelTask(){
+  document.getElementById("visualTitle").textContent = "Glücksrad + Drehen";
+
+  const segments = 8;
+  const useCount = (difficulty==="easy") ? 2 : (difficulty==="medium" ? 3 : 4);
+  const colors = shuffle(COLORS).slice(0, useCount).map(c=>c.key);
+
+  let counts = Array(useCount).fill(1);
+  let remaining = segments - useCount;
+  while(remaining>0){
+    counts[randInt(0,useCount-1)]++;
+    remaining--;
+  }
+
+  let expanded = [];
   colors.forEach((c,i)=>{ for(let k=0;k<counts[i];k++) expanded.push(c); });
-  shuffle(expanded);
+  expanded = expanded.slice(0, segments);
+  while(expanded.length < segments) expanded.push(colors[0]);
+  shuffleInPlace(expanded);
 
-  const segAngle=360/segments;
+  const countMap = {};
+  expanded.forEach(c => countMap[c] = (countMap[c]||0) + 1);
 
-  const stops=[];
-  for(let i=0;i<segments;i++){
-    const start=(i*segAngle).toFixed(3);
-    const end=((i+1)*segAngle).toFixed(3);
-    stops.push(`${expanded[i].css} ${start}deg ${end}deg`);
+  const presentColors = Object.keys(countMap);
+  const pickAB = shuffle(presentColors).slice(0,2);
+  const colorA = pickAB[0];
+  const colorB = pickAB[1];
+  const countA = countMap[colorA] || 0;
+  const countB = countMap[colorB] || 0;
+
+  wheelNames = expanded.slice();
+  solution = categoryRelative(countA/segments, countB/segments);
+  currentWheel = { segments, colorA, colorB, countA, countB };
+
+  taskTag = (difficulty==="easy") ? "🎡 Einfach" : (difficulty==="medium" ? "🎡 Mittel" : "🎡 Schwer");
+
+  const desc = `Das Glücksrad hat <b>8</b> gleich große Felder.`;
+  const question = `Wie häufig landet der Pfeil auf ${coloredColorWord(colorA)} <b>im Vergleich zu</b> ${coloredColorWord(colorB)}?`;
+
+  document.getElementById("taskText").innerHTML = `🧠 ${desc}<br>${question}`;
+  document.getElementById("taskSub").innerHTML = `Drehe, um auszuprobieren.`;
+
+  explanation = buildKidExplanationWheel(colorA, colorB, countA, countB);
+  hintText = `Zähle die Felder in ${coloredColorWord(colorA)} und in ${coloredColorWord(colorB)}. Vergleiche dann: mehr, gleich viele oder weniger.`;
+
+  renderWheelFromExpanded(expanded, segments);
+}
+
+function buildKidExplanationWheel(colorA, colorB, countA, countB){
+  if(countA === countB){
+    return `Es gibt gleich viele Felder: ${countA} in ${escapeHtml(colorA)} und ${countB} in ${escapeHtml(colorB)}. Darum passiert beides gleich oft.`;
   }
+  if(countA > countB){
+    return `Es gibt mehr ${escapeHtml(colorA)}-Felder (${countA}) als ${escapeHtml(colorB)}-Felder (${countB}). Darum landet der Pfeil öfter auf ${escapeHtml(colorA)}.`;
+  }
+  return `Es gibt weniger ${escapeHtml(colorA)}-Felder (${countA}) als ${escapeHtml(colorB)}-Felder (${countB}). Darum landet der Pfeil seltener auf ${escapeHtml(colorA)}.`;
+}
 
-  const visual=document.getElementById("visual");
-  visual.innerHTML=`
-    <div class="wheel-container">
-      <div class="wheel-wrap">
-        <div class="pointer"></div>
-        <div class="wheel" id="wheel">
-          <div class="wheel-face" id="wheelFace"></div>
-          <div class="wheel-gloss"></div>
-        </div>
-        <div class="spinrow">
-          <button class="ghost" type="button" onclick="spinWheel()">🎲 Drehen (zum Ausprobieren)</button>
-          <div class="result-chip" id="spinResult">Ergebnis: –</div>
-        </div>
+function renderWheelFromExpanded(expanded, segments){
+  const area = document.getElementById("visualArea");
+  area.innerHTML = `
+    <div class="wheel-wrap">
+      <div class="pointer" aria-hidden="true"></div>
+      <div class="wheel" id="wheel">
+        <div class="wheel-face" id="wheelFace"></div>
+        <div class="wheel-gloss"></div>
+      </div>
+      <div class="spinrow">
+        <button class="ghost" type="button" onclick="spinWheel()">🎲 Drehen (zum Ausprobieren)</button>
+        <div class="result-chip" id="spinResult">Ergebnis: –</div>
       </div>
     </div>
   `;
 
-  const wheel=document.getElementById("wheel");
-  const face=document.getElementById("wheelFace");
-  face.style.background=`conic-gradient(${stops.join(",")})`;
-
-  wheel.dataset.segments=String(segments);
-  wheel.dataset.names=JSON.stringify(expanded.map(x=>x.name));
-  wheel.dataset.rotation="0";
-}
-
-/* Prüfen */
-function checkAnswer(){
-  const label=sliderValue().label;
-  const fb=document.getElementById("feedback");
-  document.getElementById("explain").innerHTML=`<div><b>Begründung:</b> ${explanation}</div>`;
-  if(label===solution){
-    fb.className="feedback good";
-    fb.innerHTML=`🎉 <b>Richtig!</b> Deine Antwort war: <b>${esc(label)}</b>.`;
-  }else{
-    fb.className="feedback bad";
-    fb.innerHTML=`🙂 <b>Noch nicht.</b> Du hattest: <b>${esc(label)}</b> · Richtig ist: <b>${esc(solution)}</b>.`;
+  const segAngle = 360/segments;
+  const stops = [];
+  for(let i=0;i<segments;i++){
+    const start = (i*segAngle).toFixed(3);
+    const end   = ((i+1)*segAngle).toFixed(3);
+    stops.push(`${colorCss(expanded[i])} ${start}deg ${end}deg`);
   }
+  document.getElementById("wheelFace").style.background = `conic-gradient(${stops.join(",")})`;
+
+  const wheel = document.getElementById("wheel");
+  wheel.dataset.rotation = "0";
+  wheel.dataset.segments = String(segments);
 }
 
-/* Drehen: immer innerhalb eines Feldes (nie auf der Linie) */
 function spinWheel(){
-  const wheel=document.getElementById("wheel");
+  const wheel = document.getElementById("wheel");
   if(!wheel) return;
 
-  const segments=Number(wheel.dataset.segments||"8");
-  const names=JSON.parse(wheel.dataset.names||"[]");
-  if(names.length!==segments) return;
+  const segments = Number(wheel.dataset.segments || "8");
+  const segAngle = 360/segments;
 
-  const segAngle=360/segments;
+  const targetIdx = randInt(0, segments-1);
+  const base = Number(wheel.dataset.rotation || "0");
+  const extraTurns = randInt(3,6)*360;
 
-  const targetIdx=randInt(0,segments-1);
-
-  const base=Number(wheel.dataset.rotation||"0");
-  const extraTurns=randInt(3,6)*360;
-
-  const margin=6; // Abstand zur Segmentgrenze
-  const jitter=(Math.random()*2-1)*Math.min(margin, segAngle/2-1);
+  const margin = 7;
+  const jitter = (Math.random()*2 - 1) * Math.min(margin, segAngle/2 - 1);
 
   const centerAngle = targetIdx*segAngle + segAngle/2;
   const targetRotation = base + extraTurns + (360 - (centerAngle + jitter));
 
-  wheel.dataset.rotation=String(targetRotation);
-  wheel.style.transition="transform 1.15s cubic-bezier(.2,.9,.1,1)";
-  wheel.style.transform=`rotate(${targetRotation}deg)`;
+  wheel.dataset.rotation = String(targetRotation);
+  wheel.style.transition = "transform 1.10s cubic-bezier(.2,.9,.1,1)";
+  wheel.style.transform = `rotate(${targetRotation}deg)`;
 
-  const showResult=()=>{
-    const rot=((targetRotation%360)+360)%360;
-    let pointerAngle=(360-rot)%360;
-    pointerAngle=(pointerAngle+1e-6)%360;
-    const idxAtPointer=Math.floor(pointerAngle/segAngle);
-    const name=names[idxAtPointer];
-    document.getElementById("spinResult").innerHTML=`Ergebnis: ${colorSpan(name)}`;
+  const showResult = ()=>{
+    const rot = ((targetRotation % 360) + 360) % 360;
+    let pointerAngle = (360 - rot) % 360;
+    pointerAngle = (pointerAngle + 1e-6) % 360;
+    const idxAtPointer = Math.floor(pointerAngle / segAngle);
+    const name = wheelNames[idxAtPointer];
+    document.getElementById("spinResult").innerHTML = `Ergebnis: ${coloredColorWord(name)}`;
   };
 
-  const onEnd=(ev)=>{
-    if(ev && ev.propertyName!=="transform") return;
+  const onEnd = (ev)=>{
+    if(ev && ev.propertyName !== "transform") return;
     wheel.removeEventListener("transitionend", onEnd);
     showResult();
   };
   wheel.addEventListener("transitionend", onEnd);
-  setTimeout(showResult, 1250);
+  setTimeout(showResult, 1200);
 }
 
-/* Utils */
-function pickEventType(colorCount){
-  if(colorCount<2) return 0;
-  const r=Math.random();
-  if(r<0.50) return 0;
-  if(r<0.80) return 1;
-  return 2;
+/* ===== Prüfen ===== */
+function checkAnswer(){
+  hideTip();
+  const choice = sliderValue().label;
+  const correct = (choice === solution);
+
+  if(correct){
+    const msg = `
+      ✅ Du hast <b>${escapeHtml(choice)}</b> gewählt.<br>
+      <b>Warum passt das?</b><br>
+      ${explanation}
+    `;
+    const btnNext = document.createElement("button");
+    btnNext.className = "fb-next";
+    btnNext.type = "button";
+    btnNext.textContent = "Neue Aufgabe";
+    btnNext.onclick = ()=>{ hideFeedback(); newTask(); };
+    showFeedback("🎉 Super gemacht!", msg, [btnNext]);
+  } else {
+    const msg = `
+      ❌ Du hast <b>${escapeHtml(choice)}</b> gewählt.<br>
+      <b>Kleiner Hinweis:</b> Zähle die beiden Farben und vergleiche:
+      Gibt es von der ersten Farbe <b>mehr</b>, <b>gleich viele</b> oder <b>weniger</b> als von der zweiten?
+    `;
+    const btnOk = document.createElement("button");
+    btnOk.className = "fb-ok";
+    btnOk.type = "button";
+    btnOk.textContent = "Okay";
+    btnOk.onclick = hideFeedback;
+    showFeedback("🙂 Versuch’s noch einmal!", msg, [btnOk]);
+  }
 }
-function describeUrn(colors, counts){
-  const parts=colors.map((c,i)=>`${counts[i]} ${colorSpan(c.name)} ` + (counts[i]===1?"Kugel":"Kugeln"));
-  if(parts.length===1) return parts[0]+".";
-  if(parts.length===2) return parts[0]+" und "+parts[1]+".";
-  return parts.slice(0,-1).join(", ")+" und "+parts.at(-1)+".";
+
+/* ===== Farben ===== */
+function colorCss(key){
+  return COLORS.find(c=>c.key===key)?.css || "#111";
 }
+
+/* ===== Utils ===== */
 function randInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
 function shuffle(arr){
-  const a=arr.slice();
+  const a = arr.slice();
   for(let i=a.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
+    const j = Math.floor(Math.random()*(i+1));
     [a[i],a[j]]=[a[j],a[i]];
   }
   return a;
 }
+function shuffleInPlace(a){
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+}
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
 
-/* Start */
+/* ===== Start ===== */
 setBadge();
 newTask();
 updatePicked();
